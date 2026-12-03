@@ -25,22 +25,28 @@ Magento does have a "Products in Category" grid on each category page, and CSV i
 - Every run is written to `var/log/category_mass_assign.log`: who ran it, mode, categories, product count and how many links were added or removed.
 
 <!-- mcm-screenshots:start -->
+## Video guide
+
+[![Category Mass Assign for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
 ## Screenshots
 
-![Category Mass Assign for Magento 2: Category filter](docs/category-filter.png)
-*Category filter*
+![Category Mass Assign for Magento 2: Find products that are in no category](docs/category-filter.png)
+*Find products that are in no category* The module adds a Category filter to the product grid. Not in any category lists products shoppers cannot reach through your menus, so you can fix them in one go.
 
-![Category Mass Assign for Magento 2: Categories action](docs/categories-action.png)
-*Categories action*
+![Category Mass Assign for Magento 2: Assign, remove or move from the Actions menu](docs/categories-action.png)
+*Assign, remove or move from the Actions menu* Tick products in the grid and open Actions, Categories. Assign adds a category, Remove takes one away, and Move replaces the old categories with the new ones.
 
-![Category Mass Assign for Magento 2: Move form](docs/move-form.png)
-*Move form*
+![Category Mass Assign for Magento 2: Pick the categories by name](docs/move-form.png)
+*Pick the categories by name* Type part of a name to find categories by their full path, then choose one or more. The form lists the selected SKUs and warns that removed links cannot be undone here.
 
-![Category Mass Assign for Magento 2: Confirm modal](docs/confirm-modal.png)
-*Confirm modal*
+![Category Mass Assign for Magento 2: A confirm step before any change](docs/confirm-modal.png)
+*A confirm step before any change* Before anything is saved, a dialog tells you how many products will change and what happens to their current categories.
 
-![Category Mass Assign for Magento 2: Settings](docs/settings.png)
-*Settings*
+![Category Mass Assign for Magento 2: Settings for the filter, mass actions and CLI](docs/settings.png)
+*Settings for the filter, mass actions and CLI* Each part has its own switch. You can also cap how many products one grid action may change; bigger jobs go through the bin/magento command.
 
 ![Category Mass Assign for Magento 2, step by step](docs/flow.gif)
 
