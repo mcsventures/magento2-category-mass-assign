@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Mconnect\CategoryMassAssign\Logger\Handler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/category_mass_assign.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Mconnect\CategoryMassAssign\Logger" type="Monolog\Logger">
+        <arguments>
+            <argument name="name" xsi:type="string">category_mass_assign</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="file" xsi:type="object">Mconnect\CategoryMassAssign\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Mconnect\CategoryMassAssign\Model\Assigner">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\CategoryMassAssign\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\CategoryMassAssign\Console\Command\AssignCommand">
+        <arguments>
+            <argument name="assigner" xsi:type="object">Mconnect\CategoryMassAssign\Model\Assigner\Proxy</argument>
+            <argument name="productResource" xsi:type="object">Magento\Catalog\Model\ResourceModel\Product\Proxy</argument>
+            <argument name="config" xsi:type="object">Mconnect\CategoryMassAssign\Model\Config\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="mconnectCategoryAssignCommand" xsi:type="object">Mconnect\CategoryMassAssign\Console\Command\AssignCommand</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

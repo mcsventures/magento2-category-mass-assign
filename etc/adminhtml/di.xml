@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Catalog\Ui\DataProvider\Product\ProductDataProvider">
+        <arguments>
+            <argument name="addFilterStrategies" xsi:type="array">
+                <item name="mconnect_category_id" xsi:type="object">Mconnect\CategoryMassAssign\Ui\DataProvider\AddCategoryFilterToCollection</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Catalog\Ui\Component\Product\MassAction">
+        <plugin name="mconnect_category_mass_assign_action" type="Mconnect\CategoryMassAssign\Plugin\ProductMassActionPlugin"/>
+    </type>
+</config>

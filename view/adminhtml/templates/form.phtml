@@ -1,0 +1,105 @@
+<?php
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Mconnect\CategoryMassAssign\ViewModel\AssignForm $viewModel */
+$viewModel = $block->getData('view_model');
+$mode = $viewModel->getMode();
+$count = $viewModel->getProductCount();
+$skus = $viewModel->getSampleSkus();
+$options = $viewModel->getCategoryOptions();
+$buttonLabels = [
+    'add' => __('Assign to Categories'),
+    'remove' => __('Remove from Categories'),
+    'move' => __('Move to Categories'),
+];
+?>
+<form id="mconnect-cma-form" class="mconnect-cma-form" method="post"
+      action="<?= $escaper->escapeUrl($viewModel->getSaveUrl()) ?>">
+    <input name="form_key" type="hidden" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+    <fieldset class="admin__fieldset">
+        <legend class="admin__legend"><span><?= $escaper->escapeHtml(__('Selected products')) ?></span></legend>
+        <div class="admin__field">
+            <div class="admin__field-control">
+                <p><strong><?= $escaper->escapeHtml(__('%1 products selected.', $count)) ?></strong></p>
+                <?php if ($skus): ?>
+                    <p><?= $escaper->escapeHtml(__('First SKUs: %1', implode(', ', $skus))) ?><?= $count > count($skus) ? ', ...' : '' ?></p>
+                <?php endif; ?>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset class="admin__fieldset">
+        <legend class="admin__legend"><span><?= $escaper->escapeHtml(__('Categories')) ?></span></legend>
+        <div class="admin__field _required">
+            <label class="admin__field-label" for="mconnect-cma-search">
+                <span><?= $escaper->escapeHtml(__('Find category')) ?></span>
+            </label>
+            <div class="admin__field-control">
+                <input id="mconnect-cma-search" class="admin__control-text" type="text" autocomplete="off"
+                       placeholder="<?= $escaper->escapeHtmlAttr(__('Type part of a name or an ID')) ?>"/>
+            </div>
+        </div>
+        <div class="admin__field _required">
+            <label class="admin__field-label" for="mconnect-cma-categories">
+                <span><?= $escaper->escapeHtml(__('Categories')) ?></span>
+            </label>
+            <div class="admin__field-control">
+                <select id="mconnect-cma-categories" name="category_ids[]" multiple="multiple" size="18"
+                        class="admin__control-multiselect">
+                    <?php foreach ($options as $option): ?>
+                        <option value="<?= $escaper->escapeHtmlAttr($option['value']) ?>"><?= $escaper->escapeHtml($option['label']) ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <div class="admin__field-note">
+                    <span><?= $escaper->escapeHtml(__('Hold Ctrl (Cmd on Mac) to choose more than one category.')) ?></span>
+                </div>
+            </div>
+        </div>
+
+        <?php if ($mode === 'move'): ?>
+            <div class="admin__field">
+                <label class="admin__field-label"><span><?= $escaper->escapeHtml(__('Remove from')) ?></span></label>
+                <div class="admin__field-control">
+                    <div class="admin__field-option">
+                        <input id="mconnect-cma-scope-root" class="admin__control-radio" type="radio" name="remove_scope" value="root" checked="checked"/>
+                        <label class="admin__field-label" for="mconnect-cma-scope-root">
+                            <?= $escaper->escapeHtml(__('Other categories under the same root category as the chosen ones')) ?>
+                        </label>
+                    </div>
+                    <div class="admin__field-option">
+                        <input id="mconnect-cma-scope-all" class="admin__control-radio" type="radio" name="remove_scope" value="all"/>
+                        <label class="admin__field-label" for="mconnect-cma-scope-all">
+                            <?= $escaper->escapeHtml(__('All other categories, in every root category')) ?>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        <?php endif; ?>
+    </fieldset>
+
+    <?php if ($mode !== 'add'): ?>
+        <div class="message message-warning">
+            <div><?= $escaper->escapeHtml(__('Removed category links cannot be undone from this page. Each run is written to var/log/category_mass_assign.log.')) ?></div>
+        </div>
+    <?php endif; ?>
+
+    <div class="page-actions-buttons">
+        <a class="action-default back" href="<?= $escaper->escapeUrl($viewModel->getBackUrl()) ?>">
+            <span><?= $escaper->escapeHtml(__('Back to Products')) ?></span>
+        </a>
+        <button type="submit" class="action-primary">
+            <span><?= $escaper->escapeHtml($buttonLabels[$mode]) ?></span>
+        </button>
+    </div>
+</form>
+<script type="text/x-magento-init">
+<?= /* @noEscape */ json_encode([
+    '#mconnect-cma-form' => [
+        'Mconnect_CategoryMassAssign/js/assign-form' => [
+            'confirmText' => $viewModel->getConfirmText(),
+            'emptyText' => (string)__('Choose at least one category.'),
+            'title' => (string)__('Please confirm'),
+        ],
+    ],
+], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>
+</script>

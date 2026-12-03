@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <listingToolbar name="listing_top">
+        <filters name="listing_filters">
+            <filterSelect name="mconnect_category_id" provider="${ $.parentName }" class="Mconnect\CategoryMassAssign\Ui\Component\Filter\CategorySelect" sortOrder="100">
+                <settings>
+                    <options class="Mconnect\CategoryMassAssign\Ui\Component\Filter\CategoryOptions"/>
+                    <caption translate="true">Any category</caption>
+                    <label translate="true">Category</label>
+                    <dataScope>mconnect_category_id</dataScope>
+                </settings>
+            </filterSelect>
+        </filters>
+        <massaction name="listing_massaction">
+            <action name="mconnect_categories">
+                <settings>
+                    <type>mconnect_categories</type>
+                    <label translate="true">Categories</label>
+                    <actions>
+                        <action name="0">
+                            <type>mconnect_category_add</type>
+                            <label translate="true">Assign to categories</label>
+                            <url path="mconnect_catmassassign/products/select">
+                                <param name="mode">add</param>
+                            </url>
+                        </action>
+                        <action name="1">
+                            <type>mconnect_category_remove</type>
+                            <label translate="true">Remove from categories</label>
+                            <url path="mconnect_catmassassign/products/select">
+                                <param name="mode">remove</param>
+                            </url>
+                        </action>
+                        <action name="2">
+                            <type>mconnect_category_move</type>
+                            <label translate="true">Move to categories</label>
+                            <url path="mconnect_catmassassign/products/select">
+                                <param name="mode">move</param>
+                            </url>
+                        </action>
+                    </actions>
+                </settings>
+            </action>
+        </massaction>
+    </listingToolbar>
+</listing>

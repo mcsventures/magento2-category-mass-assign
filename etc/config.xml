@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mconnect_category_mass_assign>
+            <general>
+                <batch_size>500</batch_size>
+            </general>
+            <filter>
+                <enabled>1</enabled>
+            </filter>
+            <mass_action>
+                <enabled>0</enabled>
+                <max_products>5000</max_products>
+            </mass_action>
+            <cli>
+                <enabled>0</enabled>
+            </cli>
+        </mconnect_category_mass_assign>
+    </default>
+</config>
