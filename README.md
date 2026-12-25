@@ -57,6 +57,7 @@ Click the image to watch the video guide (MP4).
 - It adds a filter, not a category column. The filter matches direct assignments only. A product that shows in an anchor parent category only because it sits in a child category is not matched by the parent.
 - It does not change the position of products that are already in a category. New links get position 0, as in core.
 - It does not create categories and it does not touch the hidden tree root (ID 1).
+- Move is two steps: add to the new categories, then remove from the old ones. If saving a new category fails, the removal still runs and the error is shown and logged. For a large move, use Assign first, check the result, and then Remove.
 - There is no undo. The log file lists every run, and Remove and Move show a warning before you confirm.
 - A grid action runs inside the admin request. With very large categories and URL rewrites for categories switched on, a 5,000 product action can take a while. Use the command for bigger jobs.
 - Category links in Magento are global, so there is no store view choice.
