@@ -65,6 +65,12 @@ class Save extends Action implements HttpPostActionInterface
             );
             return $redirect->setPath('catalog/product/');
         }
+        if (!hash_equals(Select::getSelectionKey($ids), (string)$request->getParam('selection'))) {
+            $this->messageManager->addErrorMessage(
+                __('Another product selection was started after this form was opened. Nothing was changed. Select the products in the grid again.')
+            );
+            return $redirect->setPath('catalog/product/');
+        }
         if (count($ids) > $this->config->getMaxProducts()) {
             $this->messageManager->addErrorMessage(__('Too many products selected for one action.'));
             return $redirect->setPath('catalog/product/');

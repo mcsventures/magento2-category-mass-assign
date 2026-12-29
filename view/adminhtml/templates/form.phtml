@@ -16,6 +16,7 @@ $buttonLabels = [
 <form id="mconnect-cma-form" class="mconnect-cma-form" method="post"
       action="<?= $escaper->escapeUrl($viewModel->getSaveUrl()) ?>">
     <input name="form_key" type="hidden" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+    <input name="selection" type="hidden" value="<?= $escaper->escapeHtmlAttr($viewModel->getSelectionKey()) ?>"/>
     <fieldset class="admin__fieldset">
         <legend class="admin__legend"><span><?= $escaper->escapeHtml(__('Selected products')) ?></span></legend>
         <div class="admin__field">

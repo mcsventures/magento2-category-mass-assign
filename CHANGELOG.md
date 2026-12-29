@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- Fixed: Move removed products from their old categories even when saving the new category failed, so products could end up in no category. Products that could not be added now stay where they are.
+- Fixed: with the form open in two browser tabs, submitting the first one changed the products selected in the second. The form now refuses to run when the selection has changed.
+- Fixed: the first SKU of a `--skus-file` saved with a UTF-8 byte order mark was not found.
+
 ## 1.0.0 - 2026-12-23
 - First release.
 - Category filter in Catalog > Products > Filters: products assigned directly to a chosen category, or products in no category. On by default (read only).

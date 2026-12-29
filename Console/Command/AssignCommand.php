@@ -204,7 +204,11 @@ class AssignCommand extends Command
                 throw new LocalizedException(__('Cannot read the file %1.', $file));
             }
             $lines = file($file, FILE_IGNORE_NEW_LINES);
-            $raw = array_merge($raw, $lines === false ? [] : $lines);
+            if ($lines) {
+                // Notepad and Excel can put a UTF-8 byte order mark before the first SKU.
+                $lines[0] = preg_replace('/^\xEF\xBB\xBF/', '', $lines[0]);
+                $raw = array_merge($raw, $lines);
+            }
         }
         $skus = [];
         foreach ($raw as $sku) {

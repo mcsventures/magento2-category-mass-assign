@@ -81,6 +81,14 @@ class AssignForm implements ArgumentInterface
     }
 
     /**
+     * @return string
+     */
+    public function getSelectionKey(): string
+    {
+        return Select::getSelectionKey($this->getProductIds());
+    }
+
+    /**
      * @return int
      */
     public function getProductCount(): int

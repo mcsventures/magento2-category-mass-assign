@@ -56,6 +56,17 @@ class Select extends Action implements HttpPostActionInterface
     }
 
     /**
+     * Fingerprint of a selection, so the form of one browser tab cannot run on the selection of another.
+     *
+     * @param int[] $productIds
+     * @return string
+     */
+    public static function getSelectionKey(array $productIds): string
+    {
+        return hash('sha256', implode(',', $productIds));
+    }
+
+    /**
      * @return ResultInterface
      */
     public function execute(): ResultInterface

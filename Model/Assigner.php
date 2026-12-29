@@ -127,8 +127,22 @@ class Assigner
                 $roots[$row['root']] = true;
             }
             $all = $this->categories->getCategories();
-            foreach ($this->getCurrentLinks($productIds) as $categoryId => $linkedIds) {
-                if (isset($targets[$categoryId])) {
+            $links = $this->getCurrentLinks($productIds);
+            $movable = $productIds;
+            if (!$dryRun) {
+                foreach (array_keys($targets) as $categoryId) {
+                    $movable = array_intersect($movable, $links[$categoryId] ?? []);
+                }
+                if (count($movable) < count($productIds)) {
+                    $result['errors'][] = (string)__(
+                        '%1 products could not be added to every chosen category. They stay in their old categories.',
+                        count($productIds) - count($movable)
+                    );
+                }
+            }
+            foreach ($links as $categoryId => $linkedIds) {
+                $linkedIds = array_values(array_intersect($linkedIds, $movable));
+                if (isset($targets[$categoryId]) || !$linkedIds) {
                     continue;
                 }
                 if (!$allRoots) {
