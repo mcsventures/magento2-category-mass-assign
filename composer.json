@@ -3,7 +3,7 @@
     "description": "Adds a category filter to the Magento 2 admin product grid and mass actions to assign, remove or move many products between categories, plus a bin/magento command.",
     "type": "magento2-module",
     "license": "MIT",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "keywords": ["magento", "magento2", "catalog", "category", "mass action", "product grid"],
     "homepage": "https://www.mconnectmedia.com",
     "require": {
